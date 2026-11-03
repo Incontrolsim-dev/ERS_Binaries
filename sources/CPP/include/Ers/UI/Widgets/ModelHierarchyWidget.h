@@ -36,6 +36,15 @@ namespace Ers
             const char* name,
             bool* open             = nullptr,
             ImGuiWindowFlags flags = ImGuiWindowFlags_MenuBar);
+
+        /// @brief Show the window without selection.
+        /// @param modelContainer The ModelContainer to show the hierarchy of.
+        /// @param name The name for the window.
+        /// @param open Whether the window is open.
+        /// @param flags Any ImGuiWindowFlags for the window.
+        void
+        Window(ModelContainer& modelContainer, const char* name, bool* open = nullptr, ImGuiWindowFlags flags = ImGuiWindowFlags_MenuBar);
+
         /// @brief Show the widget.
         /// @param modelContainer The ModelContainer to show the hierarchy of.
         /// @param selectedSimulator The currently selected Simulator. Will be overwritten when another one is selected.
@@ -51,7 +60,7 @@ namespace Ers
             Simulator*& selectedEntitySimulator,
             EntityID& selectedEntity,
             SelectedType& selectedType);
-        /// @brief Show the widget.
+        /// @brief Show the widget without selection.
         /// @param modelContainer The ModelContainer to show the hierarchy of.
         /// @param treeNodeFlags Any ImGuiTreeNodeFlags to apply to all nodes of the hierarchy.
         static void Widget(ModelContainer& modelContainer, ImGuiTreeNodeFlags treeNodeFlags = ImGuiTreeNodeFlags_None);

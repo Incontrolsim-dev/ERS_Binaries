@@ -87,7 +87,7 @@ namespace Ers
         /// <param name="id"></param>
         /// <returns></returns>
         public static Ref<T> GetComponent<T>(this Entity id)
-            where T : IDACComponent
+            where T : unmanaged, IDACComponent
         {
             SubModel subModel = SubModel.Get();
             return subModel.GetComponent<T>(id);
@@ -113,7 +113,7 @@ namespace Ers
         /// <param name="id"></param>
         /// <returns></returns>
         public static void RemoveComponent<T>(this Entity id)
-            where T : IComponentBase
+            where T : unmanaged, IComponentBase
         {
             SubModel subModel = SubModel.Get();
             subModel.RemoveComponent<T>(id);

@@ -150,7 +150,7 @@ namespace Ers
                         int length    = value.Length;
                         fixed(byte* valueByte = valueUtf8)
                         {
-                            Engine.ErsEngine.ERS_Serializer_SerializeString(CorePtr, keyByte, (byte*)&valueByte, ref length);
+                            Engine.ErsEngine.ERS_Serializer_SerializeString(CorePtr, keyByte, (byte*)&valueByte, &length);
                         }
                     }
                     else
@@ -158,7 +158,7 @@ namespace Ers
                         // Reading: API will allocate and return string
                         byte* valuePtr = null;
                         int length     = 0;
-                        Engine.ErsEngine.ERS_Serializer_SerializeString(CorePtr, keyByte, (byte*)&valuePtr, ref length);
+                        Engine.ErsEngine.ERS_Serializer_SerializeString(CorePtr, keyByte, (byte*)&valuePtr, &length);
 
                         if (valuePtr != null && length > 0)
                         {
@@ -210,9 +210,9 @@ namespace Ers
             var keyUtf8 = key.ToUtf8NullTerminated();
             unsafe
             {
-                fixed(byte* keyByte = keyUtf8)
+                fixed(byte* keyByte = keyUtf8) fixed(int* sizePtr = &size)
                 {
-                    Engine.ErsEngine.ERS_Serializer_PushArray(CorePtr, keyByte, ref size);
+                    Engine.ErsEngine.ERS_Serializer_PushArray(CorePtr, keyByte, sizePtr);
                 }
             }
         }
@@ -470,14 +470,14 @@ namespace Ers
                 int length    = 0;
                 fixed(byte* valueByte = valueUtf8)
                 {
-                    Engine.ErsEngine.ERS_Serializer_SerializeValueString(@this.CorePtr, (nuint)index, valueByte, ref length);
+                    Engine.ErsEngine.ERS_Serializer_SerializeValueString(@this.CorePtr, (nuint)index, valueByte, &length);
                 }
             }
             else
             {
                 byte* valuePtr = null;
                 int length     = 0;
-                Engine.ErsEngine.ERS_Serializer_SerializeValueString(@this.CorePtr, (nuint)index, (byte*)&valuePtr, ref length);
+                Engine.ErsEngine.ERS_Serializer_SerializeValueString(@this.CorePtr, (nuint)index, (byte*)&valuePtr, &length);
 
                 if (valuePtr != null && length > 0)
                 {
@@ -721,7 +721,7 @@ namespace Ers
             // Always push array element when in nested context (even if empty) to maintain structure
             unsafe
             {
-                Engine.ErsEngine.ERS_Serializer_PushArrayElement(CorePtr, (nuint)index, ref size);
+                Engine.ErsEngine.ERS_Serializer_PushArrayElement(CorePtr, (nuint)index, &size);
             }
 
             if (!IsWriting())
@@ -755,7 +755,7 @@ namespace Ers
             // Always push array element when in nested context (even if empty) to maintain structure
             unsafe
             {
-                Engine.ErsEngine.ERS_Serializer_PushArrayElement(CorePtr, (nuint)index, ref size);
+                Engine.ErsEngine.ERS_Serializer_PushArrayElement(CorePtr, (nuint)index, &size);
             }
 
             if (IsWriting())
@@ -794,7 +794,7 @@ namespace Ers
             // Always push array element when in nested context (even if empty) to maintain structure
             unsafe
             {
-                Engine.ErsEngine.ERS_Serializer_PushArrayElement(CorePtr, (nuint)index, ref size);
+                Engine.ErsEngine.ERS_Serializer_PushArrayElement(CorePtr, (nuint)index, &size);
             }
 
             if (IsWriting())

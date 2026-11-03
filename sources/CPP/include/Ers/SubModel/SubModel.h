@@ -101,7 +101,13 @@ namespace Ers
             return View<IncludedTypes...>(this, GetComponentArray<Excluded...>().data(), GetComponentArray<Excluded...>().size());
         }
 
+        /// @brief Get the random properties of this submodel.
+        /// @return
+        /// @deprecated Use the `Random()` function instead.
         SubModelRandomProperties& GetRandomProperties();
+        /// @brief Get the random properties of this submodel.
+        /// @return
+        SubModelRandomProperties& Random();
 
         void* CorePtr();
         const void* const CorePtr() const;
@@ -115,6 +121,11 @@ namespace Ers
 
         void ResetRandomGenerator();
         void SetRandomGeneratorSeed(size_t seed);
+        /// @brief Sample a random number from this submodel's random number generator.
+        ///
+        /// Shortcut of `Ers::SubModel::Get().GetRandomProperties().GetRandomNumberGenerator().Sample()`;
+        /// @return
+        /// @deprecated Use the `Ers::SubModel::Get().Random().Sample()` shortcut instead.
         double SampleRandomGenerator();
 
         uint64_t GetModelPrecision();

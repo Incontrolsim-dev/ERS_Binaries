@@ -34,22 +34,28 @@ namespace Ers
             open, flags);
         selectedType = static_cast<SelectedType>(selectedTypeInt);
         // Replace selected simulator when a new one is selected
-        if (selectedSimulatorPtr && selectedSimulatorPtr != selectedSimulatorPtrOrig)
+        if (selectedSimulatorPtr != selectedSimulatorPtrOrig)
         {
             if (selectedSimulator != nullptr)
                 delete selectedSimulator;
 
-            selectedSimulator = new Simulator(selectedSimulatorPtr);
+            selectedSimulator = selectedSimulatorPtr ? new Simulator(selectedSimulatorPtr) : nullptr;
         }
         // Replace selected entity simulator when a new one is selected
-        if (selectedEntitySimulatorPtr && selectedEntitySimulatorPtr != selectedEntitySimulatorPtrOrig)
+        if (selectedEntitySimulatorPtr != selectedEntitySimulatorPtrOrig)
         {
             if (selectedEntitySimulator != nullptr)
                 delete selectedEntitySimulator;
 
-            selectedEntitySimulator = new Simulator(selectedEntitySimulatorPtr);
+            selectedEntitySimulator = selectedEntitySimulatorPtr ? new Simulator(selectedEntitySimulatorPtr) : nullptr;
         }
         return result;
+    }
+
+    void ModelHierarchyWidget::Window(ModelContainer& modelContainer, const char* name, bool* open, ImGuiWindowFlags flags)
+    {
+        Ers::Engine::ERS_ModelHierarchyWidget_Window(
+            corePtr, modelContainer.CorePtr(), nullptr, nullptr, nullptr, nullptr, name, open, flags);
     }
 
     bool ModelHierarchyWidget::Widget(
@@ -69,26 +75,26 @@ namespace Ers
             modelContainer.CorePtr(), treeNodeFlags, &selectedSimulatorPtr, &selectedEntitySimulatorPtr, &selectedEntity, &selectedTypeInt);
         selectedType = static_cast<SelectedType>(selectedTypeInt);
         // Replace selected simulator when a new one is selected
-        if (selectedSimulatorPtr && selectedSimulatorPtr != selectedSimulatorPtrOrig)
+        if (selectedSimulatorPtr != selectedSimulatorPtrOrig)
         {
             if (selectedSimulator != nullptr)
                 delete selectedSimulator;
 
-            selectedSimulator = new Simulator(selectedSimulatorPtr);
+            selectedSimulator = selectedSimulatorPtr ? new Simulator(selectedSimulatorPtr) : nullptr;
         }
         // Replace selected entity simulator when a new one is selected
-        if (selectedEntitySimulatorPtr && selectedEntitySimulatorPtr != selectedEntitySimulatorPtrOrig)
+        if (selectedEntitySimulatorPtr != selectedEntitySimulatorPtrOrig)
         {
             if (selectedEntitySimulator != nullptr)
                 delete selectedEntitySimulator;
 
-            selectedEntitySimulator = new Simulator(selectedSimulatorPtr);
+            selectedEntitySimulator = selectedEntitySimulatorPtr ? new Simulator(selectedEntitySimulatorPtr) : nullptr;
         }
         return result;
     }
 
     void ModelHierarchyWidget::Widget(ModelContainer& modelContainer, ImGuiTreeNodeFlags treeNodeFlags)
     {
-        Ers::Engine::ERS_ModelHierarchyWidget_Widget(modelContainer.CorePtr(), treeNodeFlags, nullptr, nullptr, nullptr, 0);
+        Ers::Engine::ERS_ModelHierarchyWidget_Widget(modelContainer.CorePtr(), treeNodeFlags, nullptr, nullptr, nullptr, nullptr);
     }
 } // namespace Ers

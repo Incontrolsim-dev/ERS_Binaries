@@ -36,10 +36,11 @@ namespace Ers
     void VisualizationWidget::Window(
         RenderContext& renderContext, EntitySelectionArgs* entitySelectionArgs, const char* name, bool* open, ImGuiWindowFlags flags)
     {
-        void* modelContainerPtr          = nullptr;
-        uint8_t* selectedTypePtr         = nullptr;
-        EntityID* selectedEntityPtr      = nullptr;
-        void* selectedEntitySimulatorPtr = nullptr;
+        void* modelContainerPtr              = nullptr;
+        uint8_t* selectedTypePtr             = nullptr;
+        EntityID* selectedEntityPtr          = nullptr;
+        void* selectedEntitySimulatorPtr     = nullptr;
+        void** selectedEntitySimulatorOutPtr = nullptr;
         if (entitySelectionArgs)
         {
             modelContainerPtr = entitySelectionArgs->Model.CorePtr();
@@ -47,25 +48,21 @@ namespace Ers
             selectedEntityPtr = &entitySelectionArgs->SelectedEntity;
             selectedEntitySimulatorPtr =
                 entitySelectionArgs->SelectedEntitySimulator ? entitySelectionArgs->SelectedEntitySimulator->CorePtr() : nullptr;
+            selectedEntitySimulatorOutPtr = &selectedEntitySimulatorPtr;
         }
-        const uint8_t* selectedTypePtrOrig         = selectedTypePtr;
-        const EntityID* selectedEntityPtrOrig      = selectedEntityPtr;
         const void* selectedEntitySimulatorPtrOrig = selectedEntitySimulatorPtr;
 
         Ers::Engine::ERS_VisualizationWidget_Window(
-            corePtr, renderContext.CorePtr(), &modelContainerPtr, &selectedTypePtr, &selectedEntityPtr, &selectedEntitySimulatorPtr, name,
+            corePtr, renderContext.CorePtr(), modelContainerPtr, selectedTypePtr, selectedEntityPtr, selectedEntitySimulatorOutPtr, name,
             open, flags);
 
-        if (selectedTypePtr != selectedTypePtrOrig)
-            entitySelectionArgs->Type = *reinterpret_cast<Ers::SelectedType*>(selectedTypePtr);
-        if (selectedEntityPtr != selectedEntityPtrOrig)
-            entitySelectionArgs->SelectedEntity = *selectedEntityPtr;
         if (selectedEntitySimulatorPtr != selectedEntitySimulatorPtrOrig)
         {
             if (entitySelectionArgs->SelectedEntitySimulator != nullptr)
                 delete entitySelectionArgs->SelectedEntitySimulator;
 
-            entitySelectionArgs->SelectedEntitySimulator = new Ers::Simulator(selectedEntitySimulatorPtr);
+            entitySelectionArgs->SelectedEntitySimulator =
+                selectedEntitySimulatorPtr ? new Ers::Simulator(selectedEntitySimulatorPtr) : nullptr;
         }
     }
 
@@ -81,10 +78,11 @@ namespace Ers
 
     void VisualizationWidget::Widget(RenderContext& renderContext, EntitySelectionArgs* entitySelectionArgs)
     {
-        void* modelContainerPtr          = nullptr;
-        uint8_t* selectedTypePtr         = nullptr;
-        EntityID* selectedEntityPtr      = nullptr;
-        void* selectedEntitySimulatorPtr = nullptr;
+        void* modelContainerPtr              = nullptr;
+        uint8_t* selectedTypePtr             = nullptr;
+        EntityID* selectedEntityPtr          = nullptr;
+        void* selectedEntitySimulatorPtr     = nullptr;
+        void** selectedEntitySimulatorOutPtr = nullptr;
         if (entitySelectionArgs)
         {
             modelContainerPtr = entitySelectionArgs->Model.CorePtr();
@@ -92,24 +90,20 @@ namespace Ers
             selectedEntityPtr = &entitySelectionArgs->SelectedEntity;
             selectedEntitySimulatorPtr =
                 entitySelectionArgs->SelectedEntitySimulator ? entitySelectionArgs->SelectedEntitySimulator->CorePtr() : nullptr;
+            selectedEntitySimulatorOutPtr = &selectedEntitySimulatorPtr;
         }
-        const uint8_t* selectedTypePtrOrig         = selectedTypePtr;
-        const EntityID* selectedEntityPtrOrig      = selectedEntityPtr;
         const void* selectedEntitySimulatorPtrOrig = selectedEntitySimulatorPtr;
 
         Ers::Engine::ERS_VisualizationWidget_Widget(
-            corePtr, renderContext.CorePtr(), &modelContainerPtr, &selectedTypePtr, &selectedEntityPtr, &selectedEntitySimulatorPtr);
+            corePtr, renderContext.CorePtr(), modelContainerPtr, selectedTypePtr, selectedEntityPtr, selectedEntitySimulatorOutPtr);
 
-        if (selectedTypePtr != selectedTypePtrOrig)
-            entitySelectionArgs->Type = *reinterpret_cast<Ers::SelectedType*>(selectedTypePtr);
-        if (selectedEntityPtr != selectedEntityPtrOrig)
-            entitySelectionArgs->SelectedEntity = *selectedEntityPtr;
         if (selectedEntitySimulatorPtr != selectedEntitySimulatorPtrOrig)
         {
             if (entitySelectionArgs->SelectedEntitySimulator != nullptr)
                 delete entitySelectionArgs->SelectedEntitySimulator;
 
-            entitySelectionArgs->SelectedEntitySimulator = new Ers::Simulator(selectedEntitySimulatorPtr);
+            entitySelectionArgs->SelectedEntitySimulator =
+                selectedEntitySimulatorPtr ? new Ers::Simulator(selectedEntitySimulatorPtr) : nullptr;
         }
     }
 } // namespace Ers

@@ -154,7 +154,7 @@ namespace Ers
         }
 
         private static Ref<T> GetLastScheduledEventData<T>()
-            where T : unmanaged { return SyncEvent.GetData<T>(ErsEngine.ERS_EventScheduler_LastScheduledSyncEvent()); }
+            where T : unmanaged, ISyncEvent<T> { return SyncEvent.GetData<T>(ErsEngine.ERS_EventScheduler_LastScheduledSyncEvent()); }
 
         public static UInt32 GetLastSyncEventEventCode()
         {

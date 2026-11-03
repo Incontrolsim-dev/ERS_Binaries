@@ -48,7 +48,7 @@ namespace ScalingUp
 
             // Schedule sync-event
             ulong delay = subModel.ApplyModelPrecision(SendTime);
-            SendEntitySyncEvent syncEventData = new();
+            SendEntitySyncEvent syncEventData = new SendEntitySyncEvent();
             syncEventData.MoveEntity = child;
             syncEventData.SenderEntity = ConnectedEntity;
             EventScheduler.ScheduleSyncEvent<SendEntitySyncEvent>(delay, TargetSimId, syncEventData);

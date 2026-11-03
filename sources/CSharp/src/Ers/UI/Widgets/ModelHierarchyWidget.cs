@@ -25,7 +25,7 @@ namespace Ers
         {
             if (CorePtr != IntPtr.Zero)
             {
-                ErsEngine.ERS_EventTimeLineWidget_Destroy(CorePtr);
+                ErsEngine.ERS_ModelHierarchyWidget_Destroy(CorePtr);
                 CorePtr = IntPtr.Zero;
             }
         }
@@ -41,7 +41,7 @@ namespace Ers
         /// <param name="selectedType">Indicator for the type that is currently selected.</param>
         /// <param name="name">The name for the window.</param>
         /// <param name="open">Whether the window is open.</param>
-        /// <param name="flags">Any <see cref="ImGuiWindowFlags"/> for the window.</param> <returns>True when something is selected, otherwise false.</returns>
+        /// <param name="flags">Any <see cref="ImGuiWindowFlags"/> for the window.</param>
         /// <returns>True when something is selected, otherwise false.</returns>
         // clang-format on
         public bool Window(
@@ -56,14 +56,14 @@ namespace Ers
         {
             unsafe
             {
-                byte selectedTypeInt = (byte)selectedType;
-                fixed(byte* utf8Name = name.ToUtf8NullTerminated()) fixed(bool* openPtr = &open)
+                fixed(byte* utf8Name = name.ToUtf8NullTerminated()) fixed(Simulator* simulator = &selectedSimulator)
+                    fixed(Simulator* entitySimulator = &selectedEntitySimulator) fixed(Entity* entity = &selectedEntity)
+                        fixed(SelectedType* type = &selectedType) fixed(bool* openPtr = &open)
                 {
-                    bool result = ErsEngine.ERS_ModelHierarchyWidget_Window(
-                        CorePtr, modelContainer.CorePtr, ref selectedSimulator.CorePtr, ref selectedEntitySimulator.CorePtr,
-                        ref selectedEntity, ref selectedTypeInt, utf8Name, openPtr, (int)flags);
-                    selectedType = (SelectedType)selectedTypeInt;
-                    return result;
+                    return ErsEngine.ERS_ModelHierarchyWidget_Window(
+                        CorePtr, modelContainer.CorePtr, simulator != null ? (void**)&simulator->CorePtr : null,
+                        entitySimulator != null ? (void**)&entitySimulator->CorePtr : null, entity, (byte*)type, utf8Name, openPtr,
+                        (int)flags);
                 }
             }
         }
@@ -78,6 +78,7 @@ namespace Ers
         /// <param name="selectedEntity">The currently selected <see cref="Entity"/>. Will be overwritten when another one is selected.</param>
         /// <param name="selectedType">Indicator for the type that is currently selected.</param>
         /// <param name="name">The name for the window.</param>
+        /// <param name="flags">Any <see cref="ImGuiWindowFlags"/> for the window.</param>
         /// <returns>True when something is selected, otherwise false.</returns>
         // clang-format on
         public bool Window(
@@ -86,72 +87,53 @@ namespace Ers
             ref Simulator selectedEntitySimulator,
             ref Entity selectedEntity,
             ref SelectedType selectedType,
-            string name)
+            string name,
+            ImGuiWindowFlags flags = ImGuiWindowFlags.MenuBar)
         {
             unsafe
             {
-                byte selectedTypeInt = (byte)selectedType;
-                fixed(byte* utf8Name = name.ToUtf8NullTerminated())
+                fixed(byte* utf8Name = name.ToUtf8NullTerminated()) fixed(Simulator* simulator = &selectedSimulator)
+                    fixed(Simulator* entitySimulator = &selectedEntitySimulator) fixed(Entity* entity = &selectedEntity)
+                        fixed(SelectedType* type = &selectedType)
                 {
-                    bool result = ErsEngine.ERS_ModelHierarchyWidget_Window(
-                        CorePtr, modelContainer.CorePtr, ref selectedSimulator.CorePtr, ref selectedEntitySimulator.CorePtr,
-                        ref selectedEntity, ref selectedTypeInt, utf8Name, null, (int)ImGuiWindowFlags.MenuBar);
-                    selectedType = (SelectedType)selectedTypeInt;
-                    return result;
+                    return ErsEngine.ERS_ModelHierarchyWidget_Window(
+                        CorePtr, modelContainer.CorePtr, simulator != null ? (void**)&simulator->CorePtr : null,
+                        entitySimulator != null ? (void**)&entitySimulator->CorePtr : null, entity, (byte*)type, utf8Name,
+                        (bool*)IntPtr.Zero, (int)flags);
                 }
             }
         }
 
-        // clang-format off
         /// <summary>
-        /// Show the window.
+        /// Show the window without selectable nodes.
         /// </summary>
         /// <param name="modelContainer">The <see cref="ModelContainer"/> to show the hierarchy of.</param>
         /// <param name="name">The name for the window.</param>
         /// <param name="open">Whether the window is open.</param>
         /// <param name="flags">Any <see cref="ImGuiWindowFlags"/> for the window.</param>
-        /// <returns>True when something is selected, otherwise false.</returns>
-        // clang-format on
-        public bool Window(ModelContainer modelContainer, string name, ref bool open, ImGuiWindowFlags flags = ImGuiWindowFlags.MenuBar)
+        public void Window(ModelContainer modelContainer, string name, ref bool open, ImGuiWindowFlags flags = ImGuiWindowFlags.MenuBar)
         {
-            IntPtr selectedSimulatorPtr       = IntPtr.Zero;
-            IntPtr selectedEntitySimulatorPtr = IntPtr.Zero;
-            Entity selectedEntity             = 0;
-            byte selectedTypeInt              = 0;
-            unsafe
-            {
-                fixed(byte* utf8Name = name.ToUtf8NullTerminated()) fixed(bool* openPtr = &open)
-                {
-                    bool result = ErsEngine.ERS_ModelHierarchyWidget_Window(
-                        CorePtr, modelContainer.CorePtr, ref selectedSimulatorPtr, ref selectedEntitySimulatorPtr, ref selectedEntity,
-                        ref selectedTypeInt, utf8Name, openPtr, (int)flags);
-                    return result;
-                }
-            }
+            Simulator selectedSimulator       = default;
+            Simulator selectedEntitySimulator = default;
+            Entity selectedEntity             = default;
+            SelectedType selectedType         = default;
+            Window(
+                modelContainer, ref selectedSimulator, ref selectedEntitySimulator, ref selectedEntity, ref selectedType, name, ref open,
+                flags);
         }
 
         /// <summary>
-        /// Show the window.
+        /// Show the window without selectable nodes.
         /// </summary>
         /// <param name="modelContainer">The <see cref="ModelContainer"/> to show the hierarchy of.</param>
         /// <param name="name">The name for the window.</param>
-        /// <returns>True when something is selected, otherwise false.</returns>
-        public bool Window(ModelContainer modelContainer, string name)
+        public void Window(ModelContainer modelContainer, string name)
         {
-            IntPtr selectedSimulatorPtr       = IntPtr.Zero;
-            IntPtr selectedEntitySimulatorPtr = IntPtr.Zero;
-            Entity selectedEntity             = 0;
-            byte selectedTypeInt              = 0;
-            unsafe
-            {
-                fixed(byte* utf8Name = name.ToUtf8NullTerminated())
-                {
-                    bool result = ErsEngine.ERS_ModelHierarchyWidget_Window(
-                        CorePtr, modelContainer.CorePtr, ref selectedSimulatorPtr, ref selectedEntitySimulatorPtr, ref selectedEntity,
-                        ref selectedTypeInt, utf8Name, null, (int)ImGuiWindowFlags.MenuBar);
-                    return result;
-                }
-            }
+            Simulator selectedSimulator       = default;
+            Simulator selectedEntitySimulator = default;
+            Entity selectedEntity             = default;
+            SelectedType selectedType         = default;
+            Window(modelContainer, ref selectedSimulator, ref selectedEntitySimulator, ref selectedEntity, ref selectedType, name);
         }
 
         // clang-format off
@@ -174,30 +156,30 @@ namespace Ers
             ref Entity selectedEntity,
             ref SelectedType selectedType)
         {
-            byte selectedTypeInt = (byte)selectedType;
-            bool result          = ErsEngine.ERS_ModelHierarchyWidget_Widget(
-                modelContainer.CorePtr, (int)treeNodeFlags, ref selectedSimulator.CorePtr, ref selectedEntitySimulator.CorePtr,
-                ref selectedEntity, ref selectedTypeInt);
-            selectedType = (SelectedType)selectedTypeInt;
-            return result;
+            unsafe
+            {
+                fixed(Simulator* simulator = &selectedSimulator) fixed(Simulator* entitySimulator = &selectedEntitySimulator)
+                    fixed(Entity* entity = &selectedEntity) fixed(SelectedType* type = &selectedType)
+                {
+                    return ErsEngine.ERS_ModelHierarchyWidget_Widget(
+                        modelContainer.CorePtr, (int)treeNodeFlags, simulator != null ? (void**)&simulator->CorePtr : null,
+                        entitySimulator != null ? (void**)&entitySimulator->CorePtr : null, entity, (byte*)type);
+                }
+            }
         }
 
-        // clang-format off
         /// <summary>
-        /// Show the widget.
+        /// Show the widget without selectable nodes.
         /// </summary>
         /// <param name="modelContainer">The <see cref="ModelContainer"/> to show the hierarchy of.</param>
         /// <param name="treeNodeFlags">Any <see cref="ImGuiTreeNodeFlags"/> to apply to all nodes of the hierarchy.</param>
-        // clang-format on
         public static void Widget(ModelContainer modelContainer, ImGuiTreeNodeFlags treeNodeFlags = ImGuiTreeNodeFlags.None)
         {
-            IntPtr selectedSimulatorPtr       = IntPtr.Zero;
-            IntPtr selectedEntitySimulatorPtr = IntPtr.Zero;
-            Entity selectedEntity             = 0;
-            byte selectedTypeInt              = 0;
-            ErsEngine.ERS_ModelHierarchyWidget_Widget(
-                modelContainer.CorePtr, (int)treeNodeFlags, ref selectedSimulatorPtr, ref selectedEntitySimulatorPtr, ref selectedEntity,
-                ref selectedTypeInt);
+            Simulator selectedSimulator       = default;
+            Simulator selectedEntitySimulator = default;
+            Entity selectedEntity             = default;
+            SelectedType selectedType         = default;
+            Widget(modelContainer, treeNodeFlags, ref selectedSimulator, ref selectedEntitySimulator, ref selectedEntity, ref selectedType);
         }
     }
 }

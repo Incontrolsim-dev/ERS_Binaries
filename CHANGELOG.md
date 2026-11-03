@@ -5,6 +5,93 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.8.1 - 2026-11-03
+
+### Added
+
+- Added [NonCopyableAnalyzer](https://www.nuget.org/packages/NonCopyableAnalyzer/) as a dependency of the ERS NuGet package to disallow copies of values of `Ref<T>`, to ensure correct usage is followed.
+- Added `Ers::SubModel::Random()` shortcut function for `Ers::SubModel::GetRandomProperties()`.
+- Added random distribution functions:
+  - Bernoulli
+  - Beta
+  - BetaFromMean
+  - Binomial
+  - Erlang
+  - ErlangFromMean
+  - Gamma
+  - GammaFromMean
+  - Geometric
+  - GeometricFromMean
+  - Logistic
+  - LogisticFromStdDev
+  - LogLogistic
+  - LogLogisticFromMean
+  - LogNormal
+  - LogNormalFromMean
+  - NegBinomial
+  - NegExp
+  - Normal
+  - StudentT
+  - PearsonT5
+  - PearsonT5FromMean
+  - PearsonT6
+  - PearsonT6FromMean
+  - RandomDouble
+  - RandomInt
+  - Triangular
+  - TriangularFromMean
+  - Weibull
+  - WeibullFromMean
+  - Uniform
+  - UniformInteger
+- Added random distribution API functions:
+  - `ERS_SubModelRandomProperties_DistributionFunctions_Bernoulli`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_Beta`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_BetaFromMean`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_Binomial`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_Erlang`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_ErlangFromMean`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_Gamma`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_GammaFromMean`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_Geometric`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_GeometricFromMean`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_Logistic`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_LogisticFromStdDev`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_LogLogistic`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_LogLogisticFromMean`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_LogNormal`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_LogNormalFromMean`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_NegBinomial`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_NegExp`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_Normal`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_StudentT`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_PearsonT5`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_PearsonT5FromMean`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_PearsonT6`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_PearsonT6FromMean`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_RandomDouble`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_RandomInt`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_Triangular`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_TriangularFromMean`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_Weibull`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_WeibullFromMean`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_Uniform`
+  - `ERS_SubModelRandomProperties_DistributionFunctions_UniformInteger`
+
+### Changed
+
+- The `License Manager` now automatically opens and gains focus when trying to run a simulation without an active license.
+- Changed the tooltips in the model hierarchy window to reflect the current behavior.
+- Changed C# engine functions to use pointer types instead of `ref` for native `void**`, `uint8_t*`, `EntityID*`, and `int*` arguments, allowing null pointers where supported.
+
+### Fixed
+
+- Fixed buttons to open and close not closing/opening all in the model hierarchy window.
+- Fixed entity collision / selection detection not taking the `TransformComponent`'s scale into account.
+- Fixed a crash in C# `VisualizationWidget` when no entity selection arguments are supplied.
+- Fixed `ModelHierarchyWidget` and `VisualizationWidget` in C++ bindings not setting simulator selections to `nullptr` when the native selection was cleared.
+- Fixed C# `ModelHierarchyWidget.Dispose()` destroying the wrong widget type.
+
 ## 0.8.0 Dumuzid - 2026-10-07
 
 ### Added

@@ -84,56 +84,6 @@ namespace Ers
         /// <summary>
         /// Show the window.
         /// </summary>
-        /// <param name="renderContext">The render context to show the visualization of.</param>
-        /// <param name="name">The name for the window.</param>
-        public void Window(RenderContext renderContext, string name)
-        {
-            IntPtr modelContainerPtr          = IntPtr.Zero;
-            IntPtr selectedTypePtr            = IntPtr.Zero;
-            IntPtr selectedEntityPtr          = IntPtr.Zero;
-            IntPtr selectedEntitySimulatorPtr = IntPtr.Zero;
-            unsafe
-            {
-                fixed(byte* utf8Name = name.ToUtf8NullTerminated())
-                {
-                    ErsEngine.ERS_VisualizationWidget_Window(
-                        CorePtr, renderContext.CorePtr, ref modelContainerPtr, ref selectedTypePtr, ref selectedEntityPtr,
-                        ref selectedEntitySimulatorPtr, utf8Name, null, (int)ImGuiWindowFlags.MenuBar);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Show the window.
-        /// </summary>
-        /// <param name="renderContext">The render context to show the visualization of.</param>
-        /// <param name="entitySelectionArgs">Arguments used to handle entity selection.</param>
-        /// <param name="name">The name for the window.</param>
-        public void Window(RenderContext renderContext, EntitySelectionArgs entitySelectionArgs, string name)
-        {
-            IntPtr modelContainerPtr          = entitySelectionArgs.Model.CorePtr;
-            IntPtr selectedEntitySimulatorPtr = entitySelectionArgs.SelectedEntitySimulator.CorePtr;
-            unsafe
-            {
-                fixed(byte* utf8Name = name.ToUtf8NullTerminated())
-                {
-                    IntPtr selectedTypePtr   = (IntPtr)(SelectedType*)&entitySelectionArgs.Type;
-                    IntPtr selectedEntityPtr = (IntPtr)(Entity*)&entitySelectionArgs.SelectedEntity;
-                    ErsEngine.ERS_VisualizationWidget_Window(
-                        CorePtr, renderContext.CorePtr, ref modelContainerPtr, ref selectedTypePtr, ref selectedEntityPtr,
-                        ref selectedEntitySimulatorPtr, utf8Name, null, (int)ImGuiWindowFlags.MenuBar);
-                }
-            }
-
-            if (selectedEntitySimulatorPtr != entitySelectionArgs.SelectedEntitySimulator.CorePtr)
-            {
-                entitySelectionArgs.SelectedEntitySimulator = new Simulator(selectedEntitySimulatorPtr);
-            }
-        }
-
-        /// <summary>
-        /// Show the window.
-        /// </summary>
         /// <param name="renderContext">The <see cref="RenderContext"/> to show the visualization of.</param>
         /// <param name="entitySelectionArgs">Arguments used to handle entity selection.</param>
         /// <param name="name">The name for the window.</param>
@@ -146,23 +96,20 @@ namespace Ers
             ref bool open,
             ImGuiWindowFlags flags = ImGuiWindowFlags.MenuBar)
         {
-            IntPtr modelContainerPtr          = entitySelectionArgs.Model.CorePtr;
-            IntPtr selectedEntitySimulatorPtr = entitySelectionArgs.SelectedEntitySimulator.CorePtr;
             unsafe
             {
-                fixed(byte* utf8Name = name.ToUtf8NullTerminated()) fixed(bool* openPtr = &open)
+                ref SelectedType type   = ref entitySelectionArgs.Type;
+                ref Entity entity       = ref entitySelectionArgs.SelectedEntity;
+                ref Simulator simulator = ref entitySelectionArgs.SelectedEntitySimulator;
+                fixed(byte* utf8Name = name.ToUtf8NullTerminated()) fixed(SelectedType* selectedType = &type)
+                    fixed(Entity* selectedEntity = &entity) fixed(Simulator* selectedEntitySimulator = &simulator)
+                        fixed(bool* openPtr = &open)
                 {
-                    IntPtr selectedTypePtr   = (IntPtr)(SelectedType*)&entitySelectionArgs.Type;
-                    IntPtr selectedEntityPtr = (IntPtr)(Entity*)&entitySelectionArgs.SelectedEntity;
                     ErsEngine.ERS_VisualizationWidget_Window(
-                        CorePtr, renderContext.CorePtr, ref modelContainerPtr, ref selectedTypePtr, ref selectedEntityPtr,
-                        ref selectedEntitySimulatorPtr, utf8Name, openPtr, (int)flags);
+                        CorePtr, renderContext.CorePtr, selectedType != null ? entitySelectionArgs.Model!.CorePtr : IntPtr.Zero,
+                        (byte*)selectedType, selectedEntity,
+                        selectedEntitySimulator != null ? (void**)&selectedEntitySimulator->CorePtr : null, utf8Name, openPtr, (int)flags);
                 }
-            }
-
-            if (selectedEntitySimulatorPtr != entitySelectionArgs.SelectedEntitySimulator.CorePtr)
-            {
-                entitySelectionArgs.SelectedEntitySimulator = new Simulator(selectedEntitySimulatorPtr);
             }
         }
 
@@ -170,46 +117,53 @@ namespace Ers
         /// Show the window.
         /// </summary>
         /// <param name="renderContext">The <see cref="RenderContext"/> to show the visualization of.</param>
+        /// <param name="entitySelectionArgs">Arguments used to handle entity selection.</param>
+        /// <param name="name">The name for the window.</param>
+        /// <param name="flags">Any <see cref="ImGuiWindowFlags"/> for the window.</param>
+        public void Window(
+            RenderContext renderContext,
+            EntitySelectionArgs entitySelectionArgs,
+            string name,
+            ImGuiWindowFlags flags = ImGuiWindowFlags.MenuBar)
+        {
+            unsafe
+            {
+                ref SelectedType type   = ref entitySelectionArgs.Type;
+                ref Entity entity       = ref entitySelectionArgs.SelectedEntity;
+                ref Simulator simulator = ref entitySelectionArgs.SelectedEntitySimulator;
+                fixed(byte* utf8Name = name.ToUtf8NullTerminated()) fixed(SelectedType* selectedType = &type)
+                    fixed(Entity* selectedEntity = &entity) fixed(Simulator* selectedEntitySimulator = &simulator)
+                {
+                    ErsEngine.ERS_VisualizationWidget_Window(
+                        CorePtr, renderContext.CorePtr, selectedType != null ? entitySelectionArgs.Model!.CorePtr : IntPtr.Zero,
+                        (byte*)selectedType, selectedEntity,
+                        selectedEntitySimulator != null ? (void**)&selectedEntitySimulator->CorePtr : null, utf8Name, (bool*)IntPtr.Zero,
+                        (int)flags);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Show the window without entity selection.
+        /// </summary>
+        /// <param name="renderContext">The <see cref="RenderContext"/> to show the visualization of.</param>
         /// <param name="name">The name for the window.</param>
         /// <param name="open">Whether the window is open.</param>
         /// <param name="flags">Any <see cref="ImGuiWindowFlags"/> for the window.</param>
         public void Window(RenderContext renderContext, string name, ref bool open, ImGuiWindowFlags flags = ImGuiWindowFlags.MenuBar)
         {
-            IntPtr modelContainerPtr          = IntPtr.Zero;
-            IntPtr selectedTypePtr            = IntPtr.Zero;
-            IntPtr selectedEntityPtr          = IntPtr.Zero;
-            IntPtr selectedEntitySimulatorPtr = IntPtr.Zero;
-            unsafe
-            {
-                fixed(byte* utf8Name = name.ToUtf8NullTerminated()) fixed(bool* openPtr = &open)
-                {
-                    ErsEngine.ERS_VisualizationWidget_Window(
-                        CorePtr, renderContext.CorePtr, ref modelContainerPtr, ref selectedTypePtr, ref selectedEntityPtr,
-                        ref selectedEntitySimulatorPtr, utf8Name, openPtr, (int)flags);
-                }
-            }
+            Window(renderContext, default, name, ref open, flags);
         }
 
         /// <summary>
-        /// End the widget's default window. Call BeginWindow() and Widget() before this.
-        /// Additional ImGui code can be added in between the extend the default window's functionality.
+        /// Show the window without entity selection.
         /// </summary>
         /// <param name="renderContext">The <see cref="RenderContext"/> to show the visualization of.</param>
         /// <param name="name">The name for the window.</param>
-        public void BeginWindow(RenderContext renderContext, string name)
-        {
-            unsafe
-            {
-                fixed(byte* utf8Name = name.ToUtf8NullTerminated())
-                {
-                    ErsEngine.ERS_VisualizationWidget_BeginWindow(
-                        CorePtr, renderContext.CorePtr, utf8Name, null, (int)ImGuiWindowFlags.MenuBar);
-                }
-            }
-        }
+        public void Window(RenderContext renderContext, string name) { Window(renderContext, default, name); }
 
         /// <summary>
-        /// End the widget's default window. Call BeginWindow() and Widget() before this.
+        /// Begin the widget's default window. Call Widget() and EndWindow() after this.
         /// Additional ImGui code can be added in between the extend the default window's functionality.
         /// </summary>
         /// <param name="renderContext">The <see cref="RenderContext"/> to show the visualization of.</param>
@@ -228,6 +182,24 @@ namespace Ers
         }
 
         /// <summary>
+        /// Begin the widget's default window. Call Widget() and EndWindow() after this.
+        /// Additional ImGui code can be added in between the extend the default window's functionality.
+        /// </summary>
+        /// <param name="renderContext">The <see cref="RenderContext"/> to show the visualization of.</param>
+        /// <param name="name">The name for the window.</param>
+        /// <param name="flags">Any <see cref="ImGuiWindowFlags"/> for the window.</param>
+        public void BeginWindow(RenderContext renderContext, string name, ImGuiWindowFlags flags = ImGuiWindowFlags.MenuBar)
+        {
+            unsafe
+            {
+                fixed(byte* utf8Name = name.ToUtf8NullTerminated())
+                {
+                    ErsEngine.ERS_VisualizationWidget_BeginWindow(CorePtr, renderContext.CorePtr, utf8Name, (bool*)IntPtr.Zero, (int)flags);
+                }
+            }
+        }
+
+        /// <summary>
         /// End the widget's default window. Call BeginWindow() and Widget() before this.
         /// Additional ImGui code can be added in between the extend the default window's functionality.
         /// </summary>
@@ -237,38 +209,22 @@ namespace Ers
         /// Show the widget.
         /// </summary>
         /// <param name="renderContext">The <see cref="RenderContext"/> to show the visualization of.</param>
-        public void Widget(RenderContext renderContext)
-        {
-            IntPtr modelContainerPtr          = IntPtr.Zero;
-            IntPtr selectedTypePtr            = IntPtr.Zero;
-            IntPtr selectedEntityPtr          = IntPtr.Zero;
-            IntPtr selectedEntitySimulatorPtr = IntPtr.Zero;
-            ErsEngine.ERS_VisualizationWidget_Widget(
-                CorePtr, renderContext.CorePtr, ref modelContainerPtr, ref selectedTypePtr, ref selectedEntityPtr,
-                ref selectedEntitySimulatorPtr);
-        }
-
-        /// <summary>
-        /// Show the widget.
-        /// </summary>
-        /// <param name="renderContext">The <see cref="RenderContext"/> to show the visualization of.</param>
         /// <param name="entitySelectionArgs">Arguments used to handle entity selection.</param>
-        public void Widget(RenderContext renderContext, EntitySelectionArgs entitySelectionArgs)
+        public void Widget(RenderContext renderContext, EntitySelectionArgs entitySelectionArgs = default)
         {
-            IntPtr modelContainerPtr          = entitySelectionArgs.Model.CorePtr;
-            IntPtr selectedEntitySimulatorPtr = entitySelectionArgs.SelectedEntitySimulator.CorePtr;
             unsafe
             {
-                IntPtr selectedTypePtr   = (IntPtr)(SelectedType*)&entitySelectionArgs.Type;
-                IntPtr selectedEntityPtr = (IntPtr)(Entity*)&entitySelectionArgs.SelectedEntity;
-                ErsEngine.ERS_VisualizationWidget_Widget(
-                    CorePtr, renderContext.CorePtr, ref modelContainerPtr, ref selectedTypePtr, ref selectedEntityPtr,
-                    ref selectedEntitySimulatorPtr);
-            }
-
-            if (selectedEntitySimulatorPtr != entitySelectionArgs.SelectedEntitySimulator.CorePtr)
-            {
-                entitySelectionArgs.SelectedEntitySimulator = new Simulator(selectedEntitySimulatorPtr);
+                ref SelectedType type   = ref entitySelectionArgs.Type;
+                ref Entity entity       = ref entitySelectionArgs.SelectedEntity;
+                ref Simulator simulator = ref entitySelectionArgs.SelectedEntitySimulator;
+                fixed(SelectedType* selectedType = &type) fixed(Entity* selectedEntity = &entity)
+                    fixed(Simulator* selectedEntitySimulator = &simulator)
+                {
+                    ErsEngine.ERS_VisualizationWidget_Widget(
+                        CorePtr, renderContext.CorePtr, selectedType != null ? entitySelectionArgs.Model!.CorePtr : IntPtr.Zero,
+                        (byte*)selectedType, selectedEntity,
+                        selectedEntitySimulator != null ? (void**)&selectedEntitySimulator->CorePtr : null);
+                }
             }
         }
     }

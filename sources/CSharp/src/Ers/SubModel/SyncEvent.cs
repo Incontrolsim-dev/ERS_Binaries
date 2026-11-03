@@ -7,7 +7,7 @@ namespace Ers
     /// <summary>
     /// A simple interface that can be scheduled easily with a sync event.
     /// </summary>
-    public interface ISyncEvent<T>
+    public interface ISyncEvent<T> : INonCopyAble
         where T : unmanaged, ISyncEvent<T> {
 
         static abstract string Name { get; }
@@ -43,7 +43,7 @@ namespace Ers
         /// <param name="syncEventHandle">Pointer to the sync event</param>
         /// <returns>Reference to the data</returns>
         internal static Ref<T> GetData<T>(nint syncEventHandle)
-            where T : unmanaged
+            where T : unmanaged, INonCopyAble
         {
             unsafe
             {
@@ -57,7 +57,7 @@ namespace Ers
         /// <typeparam name="T">The data type</typeparam>
         /// <returns>Reference to the data</returns>
         internal static Ref<T> GetData<T>()
-            where T : unmanaged
+            where T : unmanaged, INonCopyAble
         {
             unsafe
             {

@@ -60,7 +60,7 @@ namespace Ers
         /// <typeparam name="T">The type of component to get.</typeparam>
         /// <exception cref="ArgumentException">When a component of the given type does not exist on the entity.</exception>
         public Ref<T> GetComponent<T>()
-            where T : IDACComponent, new()
+            where T : unmanaged, IDACComponent
         {
             int idx = FindTypeIdx(ComponentTraits<T>.GetComponentTypeId());
             if (idx != -1)
@@ -161,7 +161,7 @@ namespace Ers
         /// <typeparam name="T">The type of component to get.</typeparam>
         /// <exception cref="ArgumentException">When a component of the given type does not exist on the entity.</exception>
         public Ref<T> GetComponent<T>()
-            where T : IDACComponent, new()
+            where T : unmanaged, IDACComponent
         {
             int idx = FindTypeIdx(ComponentTraits<T>.GetComponentTypeId());
             if (idx != -1)
@@ -263,7 +263,7 @@ namespace Ers
         /// <typeparam name="T">The type of component to get.</typeparam>
         /// <exception cref="ArgumentException">When a component of the given type does not exist on the entity.</exception>
         public Ref<T> GetComponent<T>()
-            where T : IDACComponent, new()
+            where T : unmanaged, IDACComponent
         {
             int idx = FindTypeIdx(ComponentTraits<T>.GetComponentTypeId());
             if (idx != -1)
@@ -368,7 +368,7 @@ namespace Ers
         /// <typeparam name="T">The type of component to get.</typeparam>
         /// <exception cref="ArgumentException">When a component of the given type does not exist on the entity.</exception>
         public Ref<T> GetComponent<T>()
-            where T : IDACComponent, new()
+            where T : unmanaged, IDACComponent
         {
             int idx = FindTypeIdx(ComponentTraits<T>.GetComponentTypeId());
             if (idx != -1)
@@ -474,7 +474,7 @@ namespace Ers
         /// <typeparam name="T">The type of component to get.</typeparam>
         /// <exception cref="ArgumentException">When a component of the given type does not exist on the entity.</exception>
         public Ref<T> GetComponent<T>()
-            where T : IDACComponent, new()
+            where T : unmanaged, IDACComponent
         {
             int idx = FindTypeIdx(ComponentTraits<T>.GetComponentTypeId());
             if (idx != -1)

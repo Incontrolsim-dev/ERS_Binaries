@@ -9,6 +9,8 @@ The rest of this README goes over the requirements and builds steps to use ERS i
 
 Before starting it is assumed a C/C++ compatible compiler which supports C++20 is preinstalled, if this isn't the case we recommend MSVC (Visual studio) on Windows, and GCC or Clang on Linux distributions.
 
+ERS also requires CMake to be installed and added to the path.
+
 ## Building
 
 ```cmake

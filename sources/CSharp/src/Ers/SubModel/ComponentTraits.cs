@@ -29,6 +29,7 @@ namespace Ers
 
         private static UInt32 componentTypeId         = UInt32.MaxValue;
         private static readonly bool isScriptBehavior = false;
+        private static readonly bool isCoreComponent  = typeof(ICoreComponent).IsAssignableFrom(typeof(T));
         private static readonly CreateInstanace createInstanceCallback;
         private static readonly nint createInstanceCallbackHandle;
         // Note: createInstanceCallbackHandle and serializationCallback should not need freeing as allocs are freed upon unloading of the
@@ -181,6 +182,8 @@ namespace Ers
         public static UInt32 GetComponentTypeId() { return componentTypeId; }
 
         public static bool IsScriptBehavior() { return isScriptBehavior; }
+
+        public static bool IsCoreComponent() { return isCoreComponent; }
 
         public static bool IsRegistered() { return componentTypeId != UInt32.MaxValue; }
 

@@ -47,7 +47,7 @@ namespace Ers
 
         /// @brief Show the window.
         /// @param renderContext The render context to show the visualization of.
-        /// @param entitySelectionArgs Arguments used to handle entity selection.
+        /// @param entitySelectionArgs Arguments used to handle entity selection. Null disables selection.
         /// @param name The name for the window.
         /// @param open Whether the window is open.
         /// @param flags Any ImGuiWindowFlags for the window.
@@ -66,13 +66,14 @@ namespace Ers
         /// @param flags Any ImGuiWindowFlags for the window.
         void BeginWindow(
             RenderContext& renderContext, const char* name, bool* open = nullptr, ImGuiWindowFlags flags = ImGuiWindowFlags_MenuBar);
+
         /// @brief End the widget's default window. Call BeginWindow() and Widget() before this.
         /// Additional ImGui code can be added in between the extend the default window's functionality.
         void EndWindow();
 
         /// @brief Show the widget.
         /// @param renderContext The render context to show the visualization of.
-        /// @param entitySelectionArgs Arguments used to handle entity selection.
+        /// @param entitySelectionArgs Arguments used to handle entity selection. Null disables selection.
         void Widget(RenderContext& renderContext, EntitySelectionArgs* entitySelectionArgs = nullptr);
 
         void* CorePtr() { return corePtr; }

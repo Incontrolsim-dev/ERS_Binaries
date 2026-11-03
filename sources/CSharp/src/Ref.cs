@@ -7,11 +7,15 @@ namespace Ers
     /// </summary>
     /// <typeparam name="T">The type of value to reference.</typeparam>
     public readonly ref struct Ref<T>
+        where T : unmanaged, INonCopyAble
     {
         /// <summary>
         /// The reference to the target <typeparamref name="T"/> value.
         /// </summary>
+        // This field aliases T; it does not copy the non-copyable value.
+#pragma warning disable NoCopy01
         private readonly ref T value;
+#pragma warning restore NoCopy01
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Ref{T}"/> struct.

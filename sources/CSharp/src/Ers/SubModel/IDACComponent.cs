@@ -8,7 +8,8 @@ namespace Ers
     /// Extend <see cref="IDataComponent"/> or <see cref="ScriptBehaviorComponent"/> instead.
     /// </para>
     /// </summary>
-    public interface IDACComponent : IComponentBase
+    public interface IDACComponent : IComponentBase,
+                                     INonCopyAble
     {
     }
 }

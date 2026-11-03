@@ -191,7 +191,7 @@ namespace Ers.Engine
         public static extern unsafe void ERS_Serializer_SerializeFloat(IntPtr serializerHandle, /* ASCII String */ byte* key, IntPtr value);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern unsafe void ERS_Serializer_SerializeString(IntPtr serializerHandle, /* ASCII String */ byte* key, /* ASCII String */ byte* value, ref int length);
+        public static extern unsafe void ERS_Serializer_SerializeString(IntPtr serializerHandle, /* ASCII String */ byte* key, /* ASCII String */ byte* value, int* length);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
         public static extern unsafe void ERS_Serializer_PushObject(IntPtr serializerHandle, /* ASCII String */ byte* key);
@@ -203,7 +203,7 @@ namespace Ers.Engine
         public static extern void ERS_Serializer_SetObject(IntPtr serializerHandle, int index);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern unsafe void ERS_Serializer_PushArray(IntPtr serializerHandle, /* ASCII String */ byte* key, ref int size);
+        public static extern unsafe void ERS_Serializer_PushArray(IntPtr serializerHandle, /* ASCII String */ byte* key, int* size);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
         public static extern void ERS_Serializer_PopArray(IntPtr serializerHandle);
@@ -248,10 +248,10 @@ namespace Ers.Engine
         public static extern void ERS_Serializer_SerializeValueFloat(IntPtr serializerHandle, nuint index, IntPtr value);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern unsafe void ERS_Serializer_SerializeValueString(IntPtr serializerHandle, nuint index, /* ASCII String */ byte* value, ref int length);
+        public static extern unsafe void ERS_Serializer_SerializeValueString(IntPtr serializerHandle, nuint index, /* ASCII String */ byte* value, int* length);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern void ERS_Serializer_PushArrayElement(IntPtr serializerHandle, nuint index, ref int size);
+        public static extern unsafe void ERS_Serializer_PushArrayElement(IntPtr serializerHandle, nuint index, int* size);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
         public static extern void ERS_Serializer_PushObjectElement(IntPtr serializerHandle, nuint index);
@@ -1073,6 +1073,108 @@ namespace Ers.Engine
         public static extern IntPtr ERS_SubModelRandomProperties_GetRandomNumberGenerator(IntPtr submodel);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_RandomNumberGenerator_Sample(IntPtr subModelPtr);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_Bernoulli(IntPtr subModelPtr, double p, double trueResult, double falseResult);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_Beta(IntPtr subModelPtr, double alpha, double beta);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_BetaFromMean(IntPtr subModelPtr, double mu, double alpha, double beta);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int ERS_SubModelRandomProperties_DistributionFunctions_Binomial(IntPtr subModelPtr, double n, double p);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_Erlang(IntPtr subModelPtr, int k, double lambda);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_ErlangFromMean(IntPtr subModelPtr, double mu, int k);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_Gamma(IntPtr subModelPtr, double alpha, double theta);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_GammaFromMean(IntPtr subModelPtr, double mu, double alpha);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int ERS_SubModelRandomProperties_DistributionFunctions_Geometric(IntPtr subModelPtr, double p);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int ERS_SubModelRandomProperties_DistributionFunctions_GeometricFromMean(IntPtr subModelPtr, double mu);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_Logistic(IntPtr subModelPtr, double mu, double s);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_LogisticFromStdDev(IntPtr subModelPtr, double mu, double sigma);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_LogLogistic(IntPtr subModelPtr, double alpha, double beta);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_LogLogisticFromMean(IntPtr subModelPtr, double mu, double beta);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_LogNormal(IntPtr subModelPtr, double mu, double sigma);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_LogNormalFromMean(IntPtr subModelPtr, double mu, double sigma);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int ERS_SubModelRandomProperties_DistributionFunctions_NegBinomial(IntPtr subModelPtr, double r, double p);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_NegExp(IntPtr subModelPtr, double beta);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_Normal(IntPtr subModelPtr, double mu, double sigma);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_StudentT(IntPtr subModelPtr, double nu);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_PearsonT5(IntPtr subModelPtr, double alpha, double beta);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_PearsonT5FromMean(IntPtr subModelPtr, double mu, double alpha);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_PearsonT6(IntPtr subModelPtr, double alpha, double beta);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_PearsonT6FromMean(IntPtr subModelPtr, double mu, double alpha, double beta);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int ERS_SubModelRandomProperties_DistributionFunctions_Poisson(IntPtr subModelPtr, double lambda);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_RandomDouble(IntPtr subModelPtr, double b);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int ERS_SubModelRandomProperties_DistributionFunctions_RandomInt(IntPtr subModelPtr, int b);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_Triangular(IntPtr subModelPtr, double a, double b, double c);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_TriangularFromMean(IntPtr subModelPtr, double mu, double a, double b);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_Weibull(IntPtr subModelPtr, double lambda, double k);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_WeibullFromMean(IntPtr subModelPtr, double mu, double k);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern double ERS_SubModelRandomProperties_DistributionFunctions_Uniform(IntPtr subModelPtr, double a, double b);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int ERS_SubModelRandomProperties_DistributionFunctions_UniformInteger(IntPtr subModelPtr, int a, int b);
+
+        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
         public static extern unsafe IntPtr ERS_TypeRegistry_RegisterStruct(/* ASCII String */ byte* name);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
@@ -1126,7 +1228,7 @@ namespace Ers.Engine
         public static extern IntPtr ERS_Submodel_View_GetComponent(IntPtr viewHandle, nuint typeIndex);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern ref IntPtr ERS_Submodel_View_GetComponents(IntPtr viewHandle);
+        public static extern unsafe void** ERS_Submodel_View_GetComponents(IntPtr viewHandle);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
         public static extern Entity ERS_Submodel_View_GetEntity(IntPtr viewHandle);
@@ -1354,11 +1456,11 @@ namespace Ers.Engine
 
         [return: MarshalAs(UnmanagedType.I1)]
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern unsafe bool ERS_ModelHierarchyWidget_Window(IntPtr ptr, IntPtr modelContainerPtr, ref IntPtr selectedSimulatorPtr, ref IntPtr selectedEntitySimulatorPtr, ref Entity selectedEntity, ref byte selectedTypePtr, /* ASCII String */ byte* name, bool* open, int flags);
+        public static extern unsafe bool ERS_ModelHierarchyWidget_Window(IntPtr ptr, IntPtr modelContainerPtr, void** selectedSimulatorPtr, void** selectedEntitySimulatorPtr, Entity* selectedEntity, byte* selectedTypePtr, /* ASCII String */ byte* name, bool* open, int flags);
 
         [return: MarshalAs(UnmanagedType.I1)]
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern bool ERS_ModelHierarchyWidget_Widget(IntPtr modelContainerPtr, int treeNodeFlags, ref IntPtr selectedSimulatorPtr, ref IntPtr selectedEntitySimulatorPtr, ref Entity selectedEntity, ref byte selectedTypePtr);
+        public static extern unsafe bool ERS_ModelHierarchyWidget_Widget(IntPtr modelContainerPtr, int treeNodeFlags, void** selectedSimulatorPtr, void** selectedEntitySimulatorPtr, Entity* selectedEntity, byte* selectedTypePtr);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
         public static extern IntPtr ERS_ModelProgressionWidget_Create();
@@ -1466,7 +1568,7 @@ namespace Ers.Engine
         public static extern void ERS_VisualizationWidget_Destroy(IntPtr ptr);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern unsafe void ERS_VisualizationWidget_Window(IntPtr ptr, IntPtr renderContextPtr, ref IntPtr modelContainerPtr, ref IntPtr selectedTypePtr, ref IntPtr selectedEntityPtr, ref IntPtr selectedEntitySimulatorPtr, /* ASCII String */ byte* name, bool* open, int flags);
+        public static extern unsafe void ERS_VisualizationWidget_Window(IntPtr ptr, IntPtr renderContextPtr, IntPtr modelContainerPtr, byte* selectedTypePtr, Entity* selectedEntityPtr, void** selectedEntitySimulatorPtr, /* ASCII String */ byte* name, bool* open, int flags);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
         public static extern unsafe void ERS_VisualizationWidget_BeginWindow(IntPtr ptr, IntPtr renderContextPtr, /* ASCII String */ byte* name, bool* open, int flags);
@@ -1475,7 +1577,7 @@ namespace Ers.Engine
         public static extern void ERS_VisualizationWidget_EndWindow(IntPtr ptr);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern void ERS_VisualizationWidget_Widget(IntPtr ptr, IntPtr renderContextPtr, ref IntPtr modelContainerPtr, ref IntPtr selectedTypePtr, ref IntPtr selectedEntityPtr, ref IntPtr selectedEntitySimulatorPtr);
+        public static extern unsafe void ERS_VisualizationWidget_Widget(IntPtr ptr, IntPtr renderContextPtr, IntPtr modelContainerPtr, byte* selectedTypePtr, Entity* selectedEntityPtr, void** selectedEntitySimulatorPtr);
 
         [return: MarshalAs(UnmanagedType.I1)]
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]

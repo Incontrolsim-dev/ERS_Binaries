@@ -98,6 +98,11 @@ namespace Ers
         return *static_cast<SubModelRandomProperties*>(CorePtr());
     }
 
+    SubModelRandomProperties& SubModel::Random()
+    {
+        return *static_cast<SubModelRandomProperties*>(CorePtr());
+    }
+
     EntityID SubModel::RootEntityID() const
     {
         return Ers::Engine::ERS_SubModel_RootEntityID(CorePtr());

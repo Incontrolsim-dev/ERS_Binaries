@@ -4,14 +4,13 @@ using System.Runtime.InteropServices;
 
 namespace Ers
 {
-    internal class ComponentUtil
+    public class ComponentUtil
     {
         public static unsafe Ref<T> CreateComponentRef<T>(IntPtr componentPtr)
+            where T : unmanaged, IDACComponent
         {
-            void* ptr = (void*)componentPtr;
-#pragma warning disable CS8500
-            return new Ref<T>(ref * (T*)ptr);
-#pragma warning restore CS8500
+            T* ptr = (T*)(void*)componentPtr;
+            return new Ref<T>(ref * ptr);
         }
 
         public static T GetScriptBehavior<T>(IntPtr handlePtr)

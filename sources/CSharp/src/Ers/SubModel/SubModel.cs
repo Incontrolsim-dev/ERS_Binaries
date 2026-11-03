@@ -219,7 +219,11 @@ namespace Ers
             UInt32 typeId       = ComponentTraits<T>.GetComponentTypeId();
             IntPtr componentPtr = ErsEngine.ERS_SubModel_AddDataComponent(CorePtr, entity, typeId);
             Ref<T> value        = ComponentUtil.CreateComponentRef<T>(componentPtr);
-            value.Value         = new T();
+            if (!ComponentTraits<T>.IsCoreComponent())
+            {
+                // Initialize native data with the component's constructor and field initializers.
+                value.Value = new T();
+            }
             return value;
         }
 
@@ -290,7 +294,7 @@ namespace Ers
         /// <param name="entity">The ID of the entity.</param>
         /// <returns>The component attached to the entity.</returns>
         public readonly Ref<T> GetComponent<T>(Entity entity)
-            where T : IDACComponent
+            where T : unmanaged, IDACComponent
         {
             UInt32 typeId       = ComponentTraits<T>.GetComponentTypeId();
             IntPtr componentPtr = ErsEngine.ERS_SubModel_GetComponent(CorePtr, entity, typeId);
@@ -333,8 +337,15 @@ namespace Ers
         /// <summary>
         /// Get the random properties of this submodel.
         /// </summary>
-        /// <returns>The random properties instance of this submodel.</returns>
+        /// <returns>The <see cref="SubModelRandomProperties"/> instance of this submodel.</returns>
+        [Obsolete("Use the Random() function instead.")]
         public SubModelRandomProperties GetRandomProperties() => new SubModelRandomProperties(CorePtr);
+
+        /// <summary>
+        /// Get the random properties of this submodel.
+        /// </summary>
+        /// <returns>The <see cref="SubModelRandomProperties"/> instance of this submodel.</returns>
+        public SubModelRandomProperties Random() => new SubModelRandomProperties(CorePtr);
 
         /// <summary>
         /// Get the simulator associated with this submodel.
@@ -454,18 +465,19 @@ namespace Ers
         /// <summary>
         /// Shorthand for GetRandomProperties().GetRandomNumberGenerator().Reset().
         /// </summary>
-        public void ResetRandomGenerator() { GetRandomProperties().GetRandomNumberGenerator().Reset(); }
+        public void ResetRandomGenerator() { Random().GetRandomNumberGenerator().Reset(); }
 
         /// <summary>
         /// Shorthand for GetRandomProperties().GetRandomNumberGenerator().SetSeed(seed).
         /// </summary>
         /// <param name="seed">The new seed.</param>
-        public void SetRandomGeneratorSeed(nuint seed) { GetRandomProperties().GetRandomNumberGenerator().SetSeed(seed); }
+        public void SetRandomGeneratorSeed(nuint seed) { Random().GetRandomNumberGenerator().SetSeed(seed); }
 
         /// <summary>
         /// Shorthand for GetRandomProperties().GetRandomNumberGenerator().Sample().
         /// </summary>
         /// <returns></returns>
-        public double SampleRandomGenerator() { return GetRandomProperties().GetRandomNumberGenerator().Sample(); }
+        [Obsolete("Use the Ers::SubModel::Get().Random().Sample() shortcut instead.")]
+        public double SampleRandomGenerator() { return Random().GetRandomNumberGenerator().Sample(); }
     }
 }
