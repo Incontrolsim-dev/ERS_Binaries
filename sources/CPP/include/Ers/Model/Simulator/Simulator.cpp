@@ -2,6 +2,7 @@
 
 #include "Ers/Model/ModelContainer.h"
 #include "Ers/Model/Simulator/Simulator.h"
+#include "Ers/SubModel/PersistentEvent.h"
 #include "Ers/SubModel/SubModel.h"
 
 namespace Ers
@@ -129,6 +130,11 @@ namespace Ers
     {
         void* subModel = Ers::Engine::ERS_Simulator_GetSubModel(corePtr);
         return Ers::Engine::ERS_SubModelRandomProperties_GetOriginalSeed(subModel);
+    }
+
+    PersistentEvent Simulator::GetNextEvent()
+    {
+        return PersistentEvent(Ers::Engine::ERS_Simulator_GetNextEvent(corePtr));
     }
 
     Simulator Simulator::FindOutgoingDependency(const std::string_view& name)

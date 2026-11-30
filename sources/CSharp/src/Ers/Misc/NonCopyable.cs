@@ -9,7 +9,7 @@ namespace Ers
     /// interfaces that are intended to be used as references or handles to resources, ensuring that they are only passed by reference and
     /// not duplicated.
     /// </summary>
-    [AttributeUsage(AttributeTargets.Struct | AttributeTargets.Interface)]
+    [AttributeUsage(AttributeTargets.Struct | AttributeTargets.Interface | AttributeTargets.GenericParameter)]
     public class NonCopyableAttribute : Attribute
     {
     }

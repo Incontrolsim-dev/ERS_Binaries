@@ -9,6 +9,11 @@ namespace Ers
         corePtr = Ers::Engine::ERS_PersistentEvent_Create();
     }
 
+    PersistentEvent::PersistentEvent(void* corePtr) :
+        corePtr(corePtr)
+    {
+    }
+
     PersistentEvent::~PersistentEvent()
     {
         Ers::Engine::ERS_PersistentEvent_Release(corePtr);
@@ -25,7 +30,7 @@ namespace Ers
         return Simulator(Ers::Engine::ERS_PersistentEvent_GetSimulator(corePtr));
     }
 
-    SimEvent PersistentEvent::GetSimEvent()
+    SimEvent PersistentEvent::GetSimEvent() const
     {
         return SimEvent(Ers::Engine::ERS_PersistentEvent_GetSimEvent(corePtr));
     }

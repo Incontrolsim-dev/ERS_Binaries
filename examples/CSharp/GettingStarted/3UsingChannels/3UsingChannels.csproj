@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Ers" Version="0.8.1" />
+    <PackageReference Include="Ers" Version="0.9.0" />
   </ItemGroup>
 
 </Project>

@@ -6,8 +6,8 @@ namespace Ers
     /// A <see langword="struct"/> that can store a reference to a value of a specified type.
     /// </summary>
     /// <typeparam name="T">The type of value to reference.</typeparam>
-    public readonly ref struct Ref<T>
-        where T : unmanaged, INonCopyAble
+    public readonly ref struct Ref<[NonCopyable] T>
+        where T : unmanaged
     {
         /// <summary>
         /// The reference to the target <typeparamref name="T"/> value.

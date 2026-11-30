@@ -203,6 +203,7 @@ namespace Ers::Engine
     ERS_IMPORT void* ERS_Simulator_FindOutgoingDependencyById(void* instance, int32_t id);
     ERS_IMPORT void* ERS_Simulator_FindOutgoingDependencyByName(void* instance, const char* nameTag, int nameSize);
     ERS_IMPORT SimulationTime ERS_Simulator_GetCurrentTime(const void* simulatorInstance);
+    ERS_IMPORT void* ERS_Simulator_GetNextEvent(void* instance);
     ERS_IMPORT uint32_t ERS_BoxComponent_TypeId();
     ERS_IMPORT float ERS_BoxComponent_Get_Dimensions_X(void* instance);
     ERS_IMPORT float ERS_BoxComponent_Get_Dimensions_Y(void* instance);
@@ -226,17 +227,6 @@ namespace Ers::Engine
     ERS_IMPORT uint32_t ERS_NameComponent_TypeId();
     ERS_IMPORT const char* ERS_NameComponent_GetName(void* nameComponentPointer);
     ERS_IMPORT void ERS_NameComponent_SetName(void* nameComponentPointer, const char* newName, int newNameSize);
-    ERS_IMPORT uint32_t ERS_OutlineComponent_TypeId();
-    ERS_IMPORT float ERS_OutlineComponent_Get_Center_X(void* instance);
-    ERS_IMPORT void ERS_OutlineComponent_Set_Center_X(void* instance, float x);
-    ERS_IMPORT float ERS_OutlineComponent_Get_Center_Y(void* instance);
-    ERS_IMPORT void ERS_OutlineComponent_Set_Center_Y(void* instance, float y);
-    ERS_IMPORT float ERS_OutlineComponent_Get_Center_Z(void* instance);
-    ERS_IMPORT void ERS_OutlineComponent_Set_Center_Z(void* instance, float z);
-    ERS_IMPORT float ERS_OutlineComponent_Get_Dimensions_X(void* instance);
-    ERS_IMPORT float ERS_OutlineComponent_Get_Dimensions_Y(void* instance);
-    ERS_IMPORT float ERS_OutlineComponent_Get_Dimensions_Z(void* instance);
-    ERS_IMPORT void ERS_OutlineComponent_Set_Dimensions(void* instance, float dimsX, float dimsY, float dimsZ);
     ERS_IMPORT uint32_t ERS_PathComponent_TypeId();
     ERS_IMPORT void* ERS_PathComponent_GetSegment(void* instance, int index);
     ERS_IMPORT int ERS_PathComponent_GetNumSegments(void* instance);

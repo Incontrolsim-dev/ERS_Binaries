@@ -12,6 +12,15 @@ namespace Ers
         PersistentEvent();
         ~PersistentEvent();
 
+        PersistentEvent(const PersistentEvent&)            = delete;
+        PersistentEvent(PersistentEvent&&)                 = delete;
+        PersistentEvent& operator=(const PersistentEvent&) = delete;
+        PersistentEvent& operator=(PersistentEvent&&)      = delete;
+
+        /// @brief Construct a new PersistentEvent from its core pointer.
+        /// @param corePtr
+        PersistentEvent(void* corePtr);
+
         /// @brief Whether the internal Simulator and SimEvent are set.
         /// @return True when they are not set, false if they are.
         bool IsEmpty() const;
@@ -24,7 +33,7 @@ namespace Ers
         ///
         /// This assumes the PersistentEvent is not empty, so be sure to call IsEmpty first.
         /// @return
-        SimEvent GetSimEvent();
+        SimEvent GetSimEvent() const;
 
         void* CorePtr() { return corePtr; }
         const void* CorePtr() const { return corePtr; }

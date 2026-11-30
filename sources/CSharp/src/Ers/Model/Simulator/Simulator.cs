@@ -217,5 +217,11 @@ namespace Ers
                 return ErsEngine.ERS_SubModelRandomProperties_GetOriginalSeed(subModel);
             }
         }
+
+        /// <summary>
+        /// Get the next upcoming event.
+        /// </summary>
+        /// <returns></returns>
+        public PersistentEvent GetNextEvent() => new(ErsEngine.ERS_Simulator_GetNextEvent(CorePtr));
     }
 }

@@ -38,6 +38,8 @@ namespace Ers
         /// </summary>
         public PersistentEvent() { CorePtr = ErsEngine.ERS_PersistentEvent_Create(); }
 
+        internal PersistentEvent(IntPtr corePtr) { CorePtr = corePtr; }
+
         /// <summary>
         /// Finalizer that cleans up the core instance.
         /// </summary>

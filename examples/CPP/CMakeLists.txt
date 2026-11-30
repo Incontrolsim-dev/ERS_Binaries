@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 project(ERS_Template VERSION 0.1)
 
 # Configure ERS version - change this when a new version is available
-set(ERS_VERSION "0.8.1")
+set(ERS_VERSION "0.9.0")
 
 # URLs for ERS binaries
 set(ZIP_URL "https://github.com/Incontrolsim-dev/ERS_Binaries/releases/download/${ERS_VERSION}/ERS_CPP.zip")

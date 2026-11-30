@@ -15,6 +15,7 @@ namespace Ers
 {
     class ModelContainer;
     class EditingSubModel;
+    class PersistentEvent;
 
     class Simulator
     {
@@ -66,6 +67,10 @@ namespace Ers
         /// @brief Get the random seed of this Simulator
         /// @return The seed value of this simulator's SubModel
         size_t GetSeed() const;
+
+        /// @brief Get the next upcoming event.
+        /// @return
+        PersistentEvent GetNextEvent();
 
         void* CorePtr();
         const void* const CorePtr() const;

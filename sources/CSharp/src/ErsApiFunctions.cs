@@ -653,39 +653,6 @@ namespace Ers.Engine
         public static extern unsafe void ERS_NameComponent_SetName(IntPtr nameComponentPointer, /* ASCII String */ byte* newName, int newNameSize);
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern UInt32 ERS_OutlineComponent_TypeId();
-
-        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern float ERS_OutlineComponent_Get_Center_X(IntPtr instance);
-
-        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern void ERS_OutlineComponent_Set_Center_X(IntPtr instance, float x);
-
-        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern float ERS_OutlineComponent_Get_Center_Y(IntPtr instance);
-
-        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern void ERS_OutlineComponent_Set_Center_Y(IntPtr instance, float y);
-
-        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern float ERS_OutlineComponent_Get_Center_Z(IntPtr instance);
-
-        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern void ERS_OutlineComponent_Set_Center_Z(IntPtr instance, float z);
-
-        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern float ERS_OutlineComponent_Get_Dimensions_X(IntPtr instance);
-
-        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern float ERS_OutlineComponent_Get_Dimensions_Y(IntPtr instance);
-
-        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern float ERS_OutlineComponent_Get_Dimensions_Z(IntPtr instance);
-
-        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
-        public static extern void ERS_OutlineComponent_Set_Dimensions(IntPtr instance, float dimsX, float dimsY, float dimsZ);
-
-        [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]
         public static extern UInt32 ERS_PathComponent_TypeId();
 
         [DllImport("ers-engine", CallingConvention = CallingConvention.Cdecl)]

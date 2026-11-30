@@ -113,12 +113,16 @@ namespace Ers
 
             return field.FieldType switch {
                 Type t when t == typeof(float)     => (UInt32)BuiltinType.Float32,
+                Type t when t == typeof(double)    => (UInt32)BuiltinType.Float64,
                 Type t when t == typeof(bool)      => (UInt32)BuiltinType.Bool,
+                Type t when t == typeof(sbyte)     => (UInt32)BuiltinType.Int8,
                 Type t when t == typeof(byte)      => (UInt32)BuiltinType.UInt8,
-                Type t when t == typeof(Int32)     => (UInt32)BuiltinType.Int32,
-                Type t when t == typeof(UInt32)    => (UInt32)BuiltinType.UInt32,
-                Type t when t == typeof(Int64)     => (UInt32)BuiltinType.Int64,
-                Type t when t == typeof(UInt64)    => (UInt32)BuiltinType.UInt64,
+                Type t when t == typeof(short)     => (UInt32)BuiltinType.Int16,
+                Type t when t == typeof(ushort)    => (UInt32)BuiltinType.UInt16,
+                Type t when t == typeof(int)       => (UInt32)BuiltinType.Int32,
+                Type t when t == typeof(uint)      => (UInt32)BuiltinType.UInt32,
+                Type t when t == typeof(long)      => (UInt32)BuiltinType.Int64,
+                Type t when t == typeof(ulong)     => (UInt32)BuiltinType.UInt64,
                 Type t when t == typeof(Entity)    => (UInt32)BuiltinType.Entity,
                 Type t when t == typeof(string)    => (UInt32)BuiltinType.String,
                 Type t when t == typeof(Vector2)   => (UInt32)BuiltinType.Vector2,
@@ -371,56 +375,72 @@ namespace Ers
         /// </summary>
         Float32 = 0,
         /// <summary>
+        /// A 64-bit float (<see cref="double"/>).
+        /// </summary>
+        Float64 = 1,
+        /// <summary>
         /// A boolean (<see cref="bool"/>).
         /// </summary>
-        Bool = 1,
+        Bool = 2,
+        /// <summary>
+        /// An 8-bit signed integer (<see cref="sbyte"/>).
+        /// </summary>
+        Int8 = 3,
         /// <summary>
         /// An 8-bit unsigned integer (<see cref="byte"/>).
         /// </summary>
-        UInt8 = 2,
+        UInt8 = 4,
+        /// <summary>
+        /// A 16-bit signed integer (<see cref="System.Int16"/>).
+        /// </summary>
+        Int16 = 5,
+        /// <summary>
+        /// A 16-bit unsigned integer (<see cref="System.UInt16"/>).
+        /// </summary>
+        UInt16 = 6,
         /// <summary>
         /// A 32-bit signed integer (<see cref="int"/>).
         /// </summary>
-        Int32 = 3,
+        Int32 = 7,
         /// <summary>
         /// A 32-bit unsigned integer (<see cref="System.UInt32"/>).
         /// </summary>
-        UInt32 = 4,
+        UInt32 = 8,
         /// <summary>
         /// A 64-bit signed integer (<see cref="System.Int64"/>).
         /// </summary>
-        Int64 = 5,
+        Int64 = 9,
         /// <summary>
         /// A 64-bit unsigned integer (<see cref="System.UInt64"/>).
         /// </summary>
-        UInt64 = 6,
+        UInt64 = 10,
         /// <summary>
         /// An ERS Entity.
         /// </summary>
-        Entity = 7,
+        Entity = 11,
         /// <summary>
         /// A list of any known registered type.
         /// </summary>
-        List = 8,
+        List = 12,
         /// <summary>
         /// A string.
         /// </summary>
-        String = 9,
+        String = 13,
         /// <summary>
         /// A 2D vector.
         /// </summary>
-        Vector2 = 10,
+        Vector2 = 14,
         /// <summary>
         /// A 3D vector.
         /// </summary>
-        Vector3 = 11,
+        Vector3 = 15,
         /// <summary>
         /// A 4D vector.
         /// </summary>
-        Vector4 = 12,
+        Vector4 = 16,
         /// <summary>
         /// An RGBA color (<see cref="Ers.Color"/>).
         /// </summary>
-        Color = 13,
+        Color = 17,
     }
 }

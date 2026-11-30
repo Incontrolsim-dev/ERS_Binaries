@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.9.0 - 2026-11-30
+
+### Added
+
+- Added support for Float64 (double), signed 8-bit integers, signed and unsigned 16-bit integers to the type system.
+- Added `Simulator::GetNextEvent()` function to get the next upcoming event in a simulator.
+- Added `ERS_Simulator_GetNextEvent` API function.
+
+### Changed
+
+- Automatically apply NonCopyable attribute to generic parameter T of `Ref<T>` in C# bindings.
+- Updated `BoxComponent` description to explain it is used to give dimensions to an object, which is used for collision detection and the standard render system.
+
+### Removed
+
+- Removed `OutlineComponent`.
+
+### Fixed
+
+- Fixed model structure widget legend being drawn below the model graph.
+
 ## 0.8.1 - 2026-11-03
 
 ### Added

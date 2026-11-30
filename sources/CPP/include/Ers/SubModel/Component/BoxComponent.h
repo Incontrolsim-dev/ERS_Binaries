@@ -9,8 +9,8 @@ namespace Ers
 {
     struct Ray;
 
-    /// @brief A component to add collision detection to an entity.
-    /// The component should also have a TransformComponent and an OutlineComponent.
+    /// @brief A component to give dimensions to an object.
+    /// <para>This component is used for collision detection and the standard render system.</para>
     class BoxComponent : public CoreComponent
     {
       public:

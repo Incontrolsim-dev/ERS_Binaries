@@ -6,9 +6,8 @@ using Ers.Engine;
 namespace Ers
 {
     /// <summary>
-    /// A component to add collision detection to an entity.
-    ///
-    /// <para>The component should also have a <see cref="TransformComponent"/> and a <see cref="OutlineComponent"/>.</para>
+    /// A component to give dimensions to an object.
+    /// <para>This component is used for collision detection and the standard render system.</para>
     /// </summary>
     [StructLayout(LayoutKind.Sequential)]
     public struct BoxComponent : ICoreComponent

@@ -11,32 +11,40 @@ namespace Ers
     {
         /// @brief A 32-bit float.
         Float32 = 0,
+        /// @brief A 64-bit float (a.k.a. double).
+        Float64 = 1,
         /// @brief A boolean.
-        Bool = 1,
+        Bool = 2,
+        /// @brief An 8-bit signed integer.
+        Int8 = 3,
         /// @brief An 8-bit unsigned integer.
-        UInt8 = 2,
+        UInt8 = 4,
+        /// @brief An 16-bit signed integer.
+        Int16 = 5,
+        /// @brief An 16-bit unsigned integer.
+        UInt16 = 6,
         /// @brief A 32-bit signed integer.
-        Int32 = 3,
+        Int32 = 7,
         /// @brief A 32-bit unsigned integer.
-        UInt32 = 4,
+        UInt32 = 8,
         /// @brief A 64-bit signed integer.
-        Int64 = 5,
+        Int64 = 9,
         /// @brief A 64-bit unsigned integer.
-        UInt64 = 6,
+        UInt64 = 10,
         /// @brief An ERS Entity.
-        Entity = 7,
+        Entity = 11,
         /// @brief A list of any known registered type.
-        List = 8,
+        List = 12,
         /// @brief A string.
-        String = 9,
+        String = 13,
         /// @brief A 2D vector.
-        Vector2 = 10,
+        Vector2 = 14,
         /// @brief A 3D vector.
-        Vector3 = 11,
+        Vector3 = 15,
         /// @brief A 4D vector.
-        Vector4 = 12,
+        Vector4 = 16,
         /// @brief An RGBA color (Ers::Color).
-        Color = 13,
+        Color = 17,
     };
 
     class Field;
